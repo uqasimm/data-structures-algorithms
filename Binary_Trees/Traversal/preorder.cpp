@@ -23,7 +23,7 @@ void preorder(Node *root) {
     preorder(root->left);
     preorder(root->right);
     
-};
+}
 
 int main()
 {
@@ -34,6 +34,6 @@ int main()
     root->left->right = new Node(5);
 
     preorder(root);
-    
+
     return 0;
 }
