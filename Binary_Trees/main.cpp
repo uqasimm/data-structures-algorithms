@@ -4,8 +4,8 @@ using namespace std;
 struct Node
 {
     int data;
-    struct Node *left;
-    struct Node *right;
+    Node *left;
+    Node *right;
 
     Node(int value)
     {
@@ -21,5 +21,7 @@ int main()
     root->right = new Node(3);
 
     root->left->right = new Node(5);
+
+    cout << root->left->data;
     return 0;
 }
