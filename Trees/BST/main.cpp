@@ -95,6 +95,17 @@ Node *minimumInBST(Node *root)
     return temp;
 }
 
+Node *maximumInBST(Node *root)
+{
+    Node *temp = root;
+    while (temp->right != NULL)
+    {
+        temp = temp->right;
+    }
+
+    return temp;
+}
+
 int main()
 {
     Node *root = NULL;
@@ -114,6 +125,9 @@ int main()
 
     Node* min = minimumInBST(root);
     cout << "Minimum: " << min->data << endl;
+
+    Node* max = maximumInBST(root);
+    cout << "Maximum: " << max->data << endl;
 
     return 0;
 }
