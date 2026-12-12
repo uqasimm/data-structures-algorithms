@@ -73,6 +73,30 @@ void takeInput(Node *&root)
     }
 }
 
+bool searchInBSTIterative(Node *root, int x)
+{
+    Node* temp = root;
+    while (temp != NULL)
+    {
+        if (temp->data == x)
+        {
+            return true;
+        }
+
+        if (temp->data > x)
+        {
+            temp = temp->left;
+        }
+
+        else
+        {
+            temp = temp->right;
+        }    
+    }
+
+    return false;
+}
+
 int main()
 {
     Node *root = NULL;
@@ -81,8 +105,11 @@ int main()
 
     // Input: 8 3 10 1 6 14 4 7 13 -1
 
-    bool isPresent = searchInBSTRecursive(root, 20);
-    cout << isPresent;
+    bool isPresentRecursive = searchInBSTRecursive(root, 20);
+    cout << isPresentRecursive << endl;
+
+    bool isPresentIterative = searchInBSTRecursive(root, 20);
+    cout << isPresentIterative << endl;
 
     return 0;
 }
