@@ -84,6 +84,17 @@ vector<vector<int>> BFS(Node *root)
     return ans;
 }
 
+Node *minimumInBST(Node *root)
+{
+    Node *temp = root;
+    while (temp->left != NULL)
+    {
+        temp = temp->left;
+    }
+
+    return temp;
+}
+
 int main()
 {
     Node *root = NULL;
@@ -92,7 +103,7 @@ int main()
 
     vector<vector<int>> result = BFS(root);
 
-    for (const auto& level : result)
+    for (const auto &level : result)
     {
         for (int value : level)
         {
@@ -100,6 +111,9 @@ int main()
         }
         cout << "\n";
     }
-    
+
+    Node* min = minimumInBST(root);
+    cout << "Minimum: " << min->data << endl;
+
     return 0;
 }
